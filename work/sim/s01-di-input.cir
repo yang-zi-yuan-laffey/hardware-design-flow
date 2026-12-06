@@ -1,0 +1,12 @@
+* S01 DI input front-end - DC sweep
+* 22k series + 5.6k pulldown + 3.3V zener clamp + 1k/100nF to MCU pin
+* Goal: input threshold, clamp current, max pin voltage at 24V input
+V1 in 0 0
+R1 in a 22k
+R2 a 0 5.6k
+D1 0 a DZ
+R3 a out 1k
+C1 out 0 100n
+.model DZ D(IS=1e-14 N=1.5 BV=3.3 IBV=5m RS=1)
+.dc V1 0 30 0.25
+.end

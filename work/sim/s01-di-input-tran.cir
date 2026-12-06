@@ -1,0 +1,11 @@
+* S01 DI input front-end - transient step
+* 24V step input, observe RC delay and overshoot
+V1 in 0 PULSE(0 24 1m 10u 10u 100m 200m)
+R1 in a 22k
+R2 a 0 5.6k
+D1 0 a DZ
+R3 a out 1k
+C1 out 0 100n
+.model DZ D(IS=1e-14 N=1.5 BV=3.3 IBV=5m RS=1)
+.tran 1u 20m 0 1u
+.end
