@@ -1,0 +1,20 @@
+# 二进制产物不进版本库：冻结节点打包快照到 deliver/archive/
+*.gbr
+*.drl
+*.gto
+*.gts
+*.gtl
+*.zip
+*.pdf
+*.xlsx
+*.xls
+*.stl
+*.3mf
+deliver/archive/
+
+# 临时与备份
+*.bak
+*.bak-*
+~$*
+*.tmp
+.env-probe.tmp
