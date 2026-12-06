@@ -18,3 +18,7 @@ deliver/archive/
 ~$*
 *.tmp
 .env-probe.tmp
+
+# Python
+__pycache__/
+*.pyc
