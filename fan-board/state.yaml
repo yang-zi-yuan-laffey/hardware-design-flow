@@ -3,7 +3,8 @@ created: 2026-12-09
 stage: 1                 # 1=需求 2=选型 3=设计 4=PCB 5=迭代
 frozen: {}               # 冻结后填 demand: v1.0
 open_questions:
-  - 风扇启动电压/维持电压/堵转电流/TACH 未测
+  - 是否保留升压到 5V（风扇 1.7V 即转，可考虑直供电池）
+  - 堵转电流与 TACH 未测
   - 需求表 v0.1 待用户确认后冻结
 decisions:
   - 板材：PCB 硬板
