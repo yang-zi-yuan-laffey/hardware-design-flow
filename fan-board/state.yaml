@@ -6,7 +6,6 @@ frozen:
 open_questions:
   - TACH 未测
   - 风扇为带驱动 IC 的无刷类型，需 10uF 滤波 + PWM>=20kHz
-  - 需求表 v0.1 待用户确认后冻结
 decisions:
   - 板材：PCB 硬板
   - 取电：主板电池座（保护板之后）
