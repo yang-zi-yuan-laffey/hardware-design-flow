@@ -1,0 +1,13 @@
+project: 手机风扇调试板
+created: 2026-12-09
+stage: 1                 # 1=需求 2=选型 3=设计 4=PCB 5=迭代
+frozen: {}               # 冻结后填 demand: v1.0
+open_questions:
+  - 风扇启动电压/维持电压/堵转电流/TACH 未测
+  - 需求表 v0.1 待用户确认后冻结
+decisions:
+  - 板材：PCB 硬板
+  - 取电：主板电池座（保护板之后）
+  - 防护：P-MOS 反灌 + PTC，共 2 件
+  - 调速：三档，不做无级
+next_action: 风扇测试 -> 需求冻结 v1.0 -> 阶段二选型
