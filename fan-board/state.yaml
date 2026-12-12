@@ -7,7 +7,7 @@ frozen:
   iface:  v1.5           # 2026-12-12 冻结，单ADC表述修正
 open_questions:
   - TACH 未测
-  - 风扇为带驱动 IC 的无刷类型，需 10uF 滤波 + PWM>=20kHz
+  - C9 取 100nF（10µF 会抹平 PWM），PWM 兼容性待实测（见 SB-18）
 decisions:
   - 板材：PCB 硬板
   - 取电：主板电池座（保护板之后）
@@ -19,4 +19,4 @@ decisions:
   - 扩展：音频命令解码 + 调试串口（电池监测已砍）
   - 元件数：33（含 4 个连接器），BOM 估算 9.59 元
   - D1=B5819W、C9=100nF、EP 接地（按独立审查修正）
-next_action: 原理图 v2.0 待独立审查复检 -> 3.4 仿真 / 3.5 面包板
+next_action: 原理图 v2.1 电气已定稿；待决：连接器尺寸（SB-19）、PWM 兼容性（SB-18）-> PCB 设计
