@@ -21,6 +21,20 @@ REQUIRED_MS = {
 }
 
 
+def scalloping_gain(fs: int, freq: float, n: int) -> float:
+    """Goertzel 对该频点的幅度响应增益（扇贝损失补偿系数）。
+
+    本项目的候选频点全部落在半格上（k = 0.5 + n*f/fs 恒为 x.5），
+    幅度估计只有真实值的 2/π ≈ 0.637，相当于白白损失 3.9 dB 灵敏度。
+    这里用一条同频标准正弦实测出该频点的响应，取其倒数作为补偿。
+    """
+    amp = 0.5
+    sig = [amp * math.sin(2.0 * math.pi * freq * i / fs) for i in range(n)]
+    p = goertzel_power(sig, fs, freq)
+    measured = math.sqrt(max(p, 0.0)) * 2.0 / n
+    return measured / amp if measured > 1e-12 else 1.0
+
+
 def goertzel_power(samples: list[float], fs: int, freq: float) -> float:
     n = len(samples)
     k = 0.5 + n * freq / fs
@@ -37,14 +51,23 @@ def goertzel_power(samples: list[float], fs: int, freq: float) -> float:
 class DetectorConfig:
     fs: int = 16000
     window: int = 256
-    amp_threshold: float = 0.02   # 归一化幅度门限
-    dominance: float = 0.35       # 目标频点占总功率比例
-    ratio: float = 2.0            # 相对次高峰的倍数
+    # 归一化幅度门限：0.006 × 5 V = 30 mV 幅度 = 60 mV 差分峰峰（接口 v1.6）
+    # 该门限在扇贝损失补偿后成立；未补偿时测得值只有真实值的 0.64 倍
+    amp_threshold: float = 0.006
+    dominance: float = 0.55       # 目标频点占总功率比例
+    ratio: float = 2.5            # 相对次高峰的倍数
 
 
 @dataclass
 class Detector:
     cfg: DetectorConfig = field(default_factory=DetectorConfig)
+    _gain: dict[int, float] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        # 预计算各频点的扇贝损失补偿系数（一次，之后复用）
+        self._gain = {
+            f: scalloping_gain(self.cfg.fs, f, self.cfg.window) for f in CANDIDATES_HZ
+        }
 
     def classify(self, samples: list[float]) -> int | None:
         """单窗口判决：返回最可能的候选频率，或 None。"""
@@ -54,7 +77,8 @@ class Detector:
         best_f = max(powers, key=powers.get)
         best_p = powers[best_f]
         second_p = max(p for f, p in powers.items() if f != best_f)
-        amplitude = math.sqrt(best_p) * 2.0 / n
+        # 除以该频点的响应增益，还原成真实幅度
+        amplitude = math.sqrt(best_p) * 2.0 / n / self._gain.get(best_f, 1.0)
 
         if (
             amplitude >= self.cfg.amp_threshold

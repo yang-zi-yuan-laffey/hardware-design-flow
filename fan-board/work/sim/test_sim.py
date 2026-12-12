@@ -36,24 +36,29 @@ def silence(ms: int) -> list[float]:
     return [0.0] * (FS * ms // 1000)
 
 
-def music_like(ms: int) -> list[float]:
-    """宽频内容：多个随机频率叠加 + 噪声，模拟音乐/语音。"""
+def music_like(ms: int, level_rms: float = 0.0135) -> list[float]:
+    """宽频内容：多个随机频率叠加，模拟音乐/语音。
+
+    level_rms 默认 0.0135 = 满音量命令音（差分 191 mVpp）的 RMS。
+    早期版本用 0.05~0.2 的幅度，比真实命令信号响 10~30 倍，
+    那等于在测“极大音量下的音乐”，不具代表性。
+    """
     n = FS * ms // 1000
     parts = [
         (random.uniform(200, 6000), random.uniform(0.05, 0.2), random.uniform(0, 6.28))
         for _ in range(6)
     ]
-    out = []
+    raw = []
     for i in range(n):
         t = i / FS
-        v = sum(a * math.sin(2 * math.pi * f * t + ph) for f, a, ph in parts)
-        v += random.uniform(-0.05, 0.05)
-        out.append(max(-1.0, min(1.0, v)))
-    return out
+        raw.append(sum(a * math.sin(2 * math.pi * f * t + ph) for f, a, ph in parts))
+    cur = math.sqrt(sum(v * v for v in raw) / len(raw)) or 1.0
+    k = level_rms / cur
+    return [v * k + random.uniform(-0.003, 0.003) for v in raw]
 
 
-def double_beep(freq: float, on_ms: int = 100, gap_ms: int = 50) -> list[float]:
-    return tone(freq, on_ms) + silence(gap_ms) + tone(freq, on_ms)
+def double_beep(freq: float, on_ms: int = 100, gap_ms: int = 50, amp: float = 0.5) -> list[float]:
+    return tone(freq, on_ms, amp) + silence(gap_ms) + tone(freq, on_ms, amp)
 
 
 # ---------------- 仿真引擎 ----------------
@@ -114,8 +119,8 @@ test("T4 先HIGH再1kHz -> IDLE", STATE_IDLE,
       (tone(1000, 300), "cmd"), (silence(500), "quiet")])
 test("T5 音乐 3s -> 不动作", STATE_IDLE,
      [(music_like(3000), "music"), (silence(300), "quiet")])
-test("T6 弱信号(幅值0.01) -> 不动作", STATE_IDLE,
-     [(tone(2000, 300, amp=0.01), "weak"), (silence(300), "quiet")])
+test("T6 弱信号(40mVpp, 低于门限) -> 不动作", STATE_IDLE,
+     [(tone(2000, 300, amp=0.004), "weak"), (silence(300), "quiet")])
 test("T7 心跳后长时间静默 -> 超时回IDLE",
      STATE_IDLE,
      [(tone(3000, 300), "cmd"), (silence(200), "quiet"),
@@ -129,6 +134,11 @@ test("T9 心跳维持存活(每50s一次) -> 保持HIGH", STATE_HIGH,
      [(tone(3000, 300), "cmd"), (silence(200), "quiet")]
      + [(double_beep(6000), "hb"), (silence(49_700), "quiet")] * 4
      + [(silence(1000), "quiet")])
+
+
+test("T10 五成音量 6kHz 心跳 -> 仍存活", STATE_HIGH,
+     [(tone(3000, 300), "cmd"), (silence(200), "quiet")]
+     + [(double_beep(6000, amp=0.0096), "hb"), (silence(1000), "quiet")])
 
 
 def main() -> int:

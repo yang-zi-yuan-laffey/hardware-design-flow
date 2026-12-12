@@ -26,7 +26,7 @@ stage_checklist:
     "3.2 软件在环": done
     "3.3 原理图": done
     "3.3 ERC 电气规则检查": done    # 0 错误；21 个悬空脚已加 No-Connect
-    "3.4 仿真": todo          # 音频前端 + 升压外围
+    "3.4 仿真": done          # 音频前端：中点2.5V、带内0.76dB、6kHz差分191mVpp
     "3.5 面包板": todo        # 用户搭建，含 SB-18 PWM 兼容实测
   stage4:
     "4.1 布局规划": todo
