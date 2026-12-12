@@ -1,0 +1,15 @@
+* fan-board 音频前端 A 路 - 交流传输特性
+* 输入 AC 1V（源阻抗 40k），扫 10Hz~200kHz
+* 关心：1~6 kHz 是否平坦、转折点在哪
+V5  v5  0   DC 5
+R6  v5  bias 10k
+R7  bias 0  10k
+C6  bias 0  100n
+Vs  src 0   DC 0.04 AC 1
+Rs  src spk_a 40k
+C4  spk_a aud_a 1u
+R4  aud_a bias 10k
+C7  aud_a 0 1n
+.ac dec 60 10 200k
+.print ac vm(aud_a) vp(aud_a)
+.end

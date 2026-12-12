@@ -1,0 +1,25 @@
+* fan-board 音频前端 - 双通道差分瞬态（6 kHz 心跳）
+* 听筒 BTL 反相输出，每端 ±0.25V，源阻抗 40k
+V5  v5  0   DC 5
+R6  v5  bias 10k
+R7  bias 0  10k
+C6  bias 0  100n
+
+* A 路
+Vs_a src_a 0 DC 0.04 SIN(0.04 0.25 6000)
+Rs_a src_a spk_a 40k
+C4  spk_a aud_a 1u
+R4  aud_a bias 10k
+C7  aud_a 0 1n
+
+* B 路（反相）
+Vs_b src_b 0 DC 0.04 SIN(0.04 -0.25 6000)
+Rs_b src_b spk_b 40k
+C5  spk_b aud_b 1u
+R5  aud_b bias 10k
+C8  aud_b 0 1n
+
+.option plotwinsize=0
+.tran 0.5u 5m
+.print tran v(aud_a) v(aud_b)
+.end

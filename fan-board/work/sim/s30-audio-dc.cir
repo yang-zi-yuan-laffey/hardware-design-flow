@@ -1,0 +1,15 @@
+* fan-board 音频前端 A 路 - 直流工作点
+* 目标：AUD_A 应稳定在 BIAS = 2.5V（差分中点）
+* 输入：听筒触点 DC 0.04V，源阻抗 40k
+V5  v5  0   DC 5
+R6  v5  bias 10k
+R7  bias 0  10k
+C6  bias 0  100n
+Vs  src 0   DC 0.04
+Rs  src spk_a 40k
+C4  spk_a aud_a 1u
+R4  aud_a bias 10k
+C7  aud_a 0 1n
+.op
+.print op v(aud_a) v(bias) v(spk_a)
+.end
