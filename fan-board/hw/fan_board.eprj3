@@ -26,24 +26,24 @@
       }
     },
     "schematics": {
-      "00b01dce0ca2ca65": {
-        "uuid": "00b01dce0ca2ca65",
-        "name": "Schematic1",
-        "board": "6cb70b17e38269b9",
+      "676f3295e0c119a9": {
+        "uuid": "676f3295e0c119a9",
+        "name": "Schematic2",
+        "board": "",
         "source": "",
-        "version": "1797065624972",
-        "updateTime": 1797065624972
+        "version": "1797066331662",
+        "updateTime": 1797066331662
       }
     },
     "sheets": {
-      "30a5644b75f01a3c": {
-        "uuid": "30a5644b75f01a3c",
+      "bd1efd1412749f51": {
+        "uuid": "bd1efd1412749f51",
         "title": "P1",
-        "schematic_uuid": "00b01dce0ca2ca65",
+        "schematic_uuid": "676f3295e0c119a9",
         "zIndex": 1,
         "source": "",
-        "version": "1797065624972",
-        "updateTime": 1797065624972
+        "version": "1797066331662",
+        "updateTime": 1797066331662
       }
     },
     "pcbs": {
