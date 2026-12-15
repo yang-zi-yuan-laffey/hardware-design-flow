@@ -172,14 +172,15 @@ def node(s: SVG, x, y, color=INK, r=4.2):
 
 
 def port(s: SVG, x, y, label="", side="left", color=INK, sub=""):
-    """端口标记：小方块 + 标签"""
+    """端口标记：小方块 + 标签（宽度随文字自动调整）"""
+    w = max(26, int(len(label) * 9 + 16))
     if side == "left":
-        s.rect(x - 26, y - 9, 26, 18, fill="#eef5ff", stroke=color, rx=2)
-        s.text(x - 13, y + 5, label, size=13, fill=color, weight="600")
+        s.rect(x - w, y - 9, w, 18, fill="#eef5ff", stroke=color, rx=2)
+        s.text(x - w / 2, y + 5, label, size=13, fill=color, weight="600")
         if sub:
-            s.text(x - 13, y - 14, sub, size=11, fill=GRAY)
+            s.text(x - w / 2, y - 14, sub, size=11, fill=GRAY)
     else:
-        s.rect(x, y - 9, 26, 18, fill="#eef5ff", stroke=color, rx=2)
-        s.text(x + 13, y + 5, label, size=13, fill=color, weight="600")
+        s.rect(x, y - 9, w, 18, fill="#eef5ff", stroke=color, rx=2)
+        s.text(x + w / 2, y + 5, label, size=13, fill=color, weight="600")
         if sub:
-            s.text(x + 13, y - 14, sub, size=11, fill=GRAY)
+            s.text(x + w / 2, y - 14, sub, size=11, fill=GRAY)

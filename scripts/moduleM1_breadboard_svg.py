@@ -20,7 +20,7 @@ def m1_breadboard():
 
     # 电源轨
     s.rect(L + 20, T + 12, R - L - 40, 30, fill="#fdecea", stroke="#e6b0aa", rx=4)
-    s.text(L + 30, T + 31, "VBAT 3.7V 轨（可调电源 +，限流 100mA）",
+    s.text(L + 30, T + 31, "VBAT 轨 ＝ 可调电源 3.7V（+ 接顶轨，− 接底轨），限流 100mA",
            size=12, fill=RED, anchor="start", weight="700")
     s.rect(L + 20, B - 42, R - L - 40, 30, fill="#eaf1fb", stroke="#a9c2e0", rx=4)
     s.text(L + 30, B - 22, "GND 轨", size=12, fill=WIRE, anchor="start", weight="700")
@@ -109,6 +109,7 @@ def m1_breadboard():
     s.poly([(C(21), 318), (C(21), B - 42)], stroke="#1a1a1a", width=1.8)
 
     # ---- 节点名 ----
+    s.text(C(1), 394, "VBAT（顶轨）", size=12, fill=RED, weight="700", anchor="start")
     for col, name, color in ((6, "VIN", WIRE), (19, "V5 5.0V", RED)):
         s.rect(C(col) - 36, 380, 72, 20, fill="#f8f7f1", stroke="none")
         s.text(C(col), 394, name, size=13, fill=color, weight="700")
