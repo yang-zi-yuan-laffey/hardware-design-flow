@@ -67,19 +67,19 @@ def m1_breadboard():
     s.text((C(5) + C(7)) / 2, 250, "AO3401A", size=11, fill=GRAY)
     s.text((C(5) + C(7)) / 2, 270, "转接板", size=11, fill=GRAY)
     for col, nm in ((5, "G"), (6, "S"), (7, "D")):
-        s.text(C(col), 290, nm, size=11, fill=GRAY)
+        s.text(C(col), 282, nm, size=11, fill=GRAY)
 
     # F1：顶轨 → 第 7 列（D）
-    s.poly([(C(7), T + 42), (C(7), 195)], stroke="#e67e22", width=1.8, dash="6,4")
-    s.text(C(7) + 8, 175, "F1 PTC / 没有→跳线短接", size=11, fill="#e67e22", anchor="start")
+    s.poly([(C(7), T + 42), (C(7), 195)], stroke="#c0392b", width=2.0)
+    s.text(C(7) + 8, 175, "F1 PTC / 没有→跳线短接", size=11, fill="#c0392b", anchor="start")
 
     # R1：第 5 列 → 底轨
     vcomp(C(5), rows[4], B - 42, "R1 100k", "left")
 
     # ---- VIN（第 6 列）→ 模块 IN+ ----
-    s.poly([(C(6), 360), (C(10), 360), (C(10), 322)],
-           stroke="#2f6fbf", width=1.8, dash="5,4")
-    s.text((C(6) + C(10)) / 2, 350, "VIN → IN+", size=11, fill=WIRE)
+    s.poly([(C(6), 350), (C(10), 350), (C(10), 322)],
+           stroke="#2f6fbf", width=1.8)
+    s.text((C(6) + C(10)) / 2, 338, "VIN → IN+", size=11, fill=WIRE)
 
     # ---- 升压模块（横跨 10–17 列）----
     s.rect(C(10) - 22, 195, (C(17) - C(10)) + 44, 105,
@@ -92,21 +92,21 @@ def m1_breadboard():
 
     # IN− / OUT− → 底轨
     for col in (11, 17):
-        s.poly([(C(col), 322), (C(col), B - 42)], stroke="#2f6fbf", width=1.8, dash="5,4")
+        s.poly([(C(col), 322), (C(col), B - 42)], stroke="#1a1a1a", width=1.8)
 
     # OUT+ → V5（第 19 列）
     s.poly([(C(16), 322), (C(16), 360), (C(19), 360), (C(19), 322)],
-           stroke="#2f6fbf", width=1.8, dash="5,4")
+           stroke="#1e8449", width=1.8)
 
-    # ---- C1：VIN（第 6 列）↔ 第 8 列 ----
-    comp(C(6), C(8), 350, "C1 10µF")
-    s.poly([(C(8), 352), (C(8), B - 42)], stroke="#2f6fbf", width=1.8, dash="5,4")
+    # ---- C1：第 4 列（GND）↔ 第 6 列（VIN），放 D 行避开 R1 ----
+    comp(C(4), C(6), 315, "C1 10µF")
+    s.poly([(C(4), 317), (C(4), B - 42)], stroke="#1a1a1a", width=1.8)
 
     # ---- V5 输出电容：第 19 列 ↔ 第 21 列（第 21 列→GND）----
     comp(C(19), C(21), 210, "C2 10µF")
     comp(C(19), C(21), 245, "C3 1µF")
     comp(C(19), C(21), 280, "C10 100nF")
-    s.poly([(C(21), 318), (C(21), B - 42)], stroke="#2f6fbf", width=1.8, dash="5,4")
+    s.poly([(C(21), 318), (C(21), B - 42)], stroke="#1a1a1a", width=1.8)
 
     # ---- 节点名 ----
     for col, name, color in ((6, "VIN", WIRE), (19, "V5 5.0V", RED)):
@@ -119,7 +119,7 @@ def m1_breadboard():
            "顺序：① 模块单独上电（3.7V → 短接 A-B → OUT+=5.0V）→ ② 接 Q1/F1 → ③ 反接 → ④ 带载 → ⑤ 纹波",
            size=13, anchor="middle")
     s.text((L + R) / 2, 646,
-           "Q1 转接板脚序以实物丝印为准；F1 没有时用跳线短接；模块引脚以丝印为准",
+           "颜色：红=VBAT，黑=GND，蓝=VIN，绿=V5 ｜ Q1 脚序以丝印为准；F1 没有则跳线短接",
            size=11, fill=GRAY, anchor="middle")
 
     return s.save(str(FIGS / "moduleM1-breadboard.svg"))
