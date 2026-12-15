@@ -16,13 +16,13 @@ def box(s, x, y, w, h, title, sub="", fill="#eef5ff", stroke=INK):
 
 
 def m1():
-    s = SVG(1100, 430)
+    s = SVG(1100, 490)
     s.text(550, 36, "M1 · 电源模块（反接保护 + 5V 升压）", size=23, weight="700")
     s.text(550, 60, "面包板用现成 3.7V 升压模块，短接 A-B 选 5V", size=13, fill=GRAY)
 
     y = 200
-    s.text(60, y - 30, "3.7V 输入", size=13, weight="600", anchor="start")
-    s.text(60, y - 10, "可调电源 限流100mA", size=11, fill=GRAY, anchor="start")
+    s.text(60, y - 48, "3.7V 输入", size=13, weight="600", anchor="start")
+    s.text(60, y - 28, "可调电源 限流100mA", size=11, fill=GRAY, anchor="start")
     port(s, 150, y, "VBAT", side="left")
     s.line(150, y, 180, y)
 
@@ -71,14 +71,14 @@ def m1():
     s.text(730, y + 50, "C10 100nF", size=11, fill=GRAY, anchor="start")
 
     # 说明
-    s.rect(60, 300, 980, 104, fill="#f3f6fb", stroke="#9db4d0", rx=8)
+    s.rect(60, 356, 980, 104, fill="#f3f6fb", stroke="#9db4d0", rx=8)
     for i, t in enumerate([
         "① 先空载测模块：3.7V 供电 → OUT+ 应为 5.0V（确认 A-B 短接）",
         "② 接 PTC 与 P-MOS，量 VIN 与 VBAT 差值，应 < 50mV",
         "③ 反接测试：电源反接、限流 50mA → 电流 ≈0，V5 = 0",
         "④ 带载 0.1A（50Ω 或风扇）→ V5 ≥ 4.75V；纹波 < 100mVpp",
     ]):
-        s.text(82, 328 + i * 22, t, size=12, anchor="start")
+        s.text(82, 384 + i * 22, t, size=12, anchor="start")
     return s.save(str(FIGS / "moduleM1-power.svg"))
 
 
