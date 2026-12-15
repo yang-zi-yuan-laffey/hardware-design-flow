@@ -29,6 +29,7 @@ def m1():
     # F1
     s.rect(180, y - 12, 64, 24, fill="#fff", stroke=INK, rx=3)
     s.text(212, y - 20, "F1 PTC 0.5A", size=12)
+    s.text(212, y + 30, "没有 → 跳线短接", size=10, fill=RED)
 
     # Q1 P-MOS 方框
     s.line(244, y, 280, y)

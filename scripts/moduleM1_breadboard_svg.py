@@ -71,7 +71,7 @@ def m1_breadboard():
 
     # F1：顶轨 → 第 7 列（D）
     s.poly([(C(7), T + 42), (C(7), 195)], stroke="#e67e22", width=1.8, dash="6,4")
-    s.text(C(7) + 8, 175, "F1 PTC（或跳线）", size=11, fill="#e67e22", anchor="start")
+    s.text(C(7) + 8, 175, "F1 PTC / 没有→跳线短接", size=11, fill="#e67e22", anchor="start")
 
     # R1：第 5 列 → 底轨
     vcomp(C(5), rows[4], B - 42, "R1 100k", "left")
