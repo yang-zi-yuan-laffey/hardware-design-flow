@@ -22,3 +22,7 @@ deliver/archive/
 # Python
 __pycache__/
 *.pyc
+
+# 例外：比赛要展示的产物要进库
+!fan-board/BOM.xlsx
+!fan-board/待购清单.xlsx
