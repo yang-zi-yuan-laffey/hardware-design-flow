@@ -147,15 +147,15 @@ def breadboard():
     # BIAS 跳线：5 → 12（走 D 行，避开元件）
     yj = rows[3]
     s.poly([(C(5), yj), (C(5), yj + 12), (C(12), yj + 12), (C(12), yj)],
-           stroke="#e67e22", width=1.8, dash="6,4")
+           stroke="#e67e22", width=2.0)
     s.text((C(5) + C(12)) / 2, yj + 30, "BIAS 跳线 5→12", size=11, fill="#e67e22")
 
     # C7 / C8 的 GND 侧 → 底轨
     for col in (11, 18):
         s.poly([(C(col), rows[2] + 9), (C(col), 400), (C(col), B - 42)],
-               stroke="#2f6fbf", width=1.8, dash="5,4")
-    s.text(C(11) + 6, 415, "→ GND", size=11, fill=WIRE, anchor="start")
-    s.text(C(18) + 6, 415, "→ GND", size=11, fill=WIRE, anchor="start")
+               stroke="#1a1a1a", width=1.8)
+    s.text(C(11) + 6, 415, "→ GND", size=11, fill="#1a1a1a", anchor="start")
+    s.text(C(18) + 6, 415, "→ GND", size=11, fill="#1a1a1a", anchor="start")
 
     # 节点名（元件下方）
     for col, name, color in ((5, "BIAS", RED), (9, "AUD_A", GREEN), (16, "AUD_B", GREEN)):
@@ -165,7 +165,7 @@ def breadboard():
     # 触点 / 探头标注
     for col, text, color in ((7, "听筒触点 A", "#8e44ad"), (9, "CH1", GREEN),
                              (14, "听筒触点 B", "#8e44ad"), (16, "CH2", GREEN)):
-        s.line(C(col), 420, C(col), 455, stroke=color, width=1.4, dash="3,3")
+        s.line(C(col), 420, C(col), 455, stroke=color, width=1.4)
         s.arrow(C(col), 455, C(col), 470, stroke=color, width=1.4)
         s.text(C(col), 488, text, size=12, fill=color)
 
