@@ -29,7 +29,8 @@ def circuit():
     node(s, 300, y_bias)
     for _x in (168, 236, 420, 760):
         node(s, _x, y_bias)
-    s.text(205, y_bias - 14, "BIAS = 2.50 V", size=13, fill=RED, anchor="start", weight="600")
+    s.text(110, 196, "BIAS = 2.50 V", size=13, fill=RED, anchor="start", weight="600")
+    s.line(212, 204, 296, 228, stroke=RED, width=1.4, dash="5,4")
 
     # R7 下拉（标签放右边，避开 C6）
     resistor_v(s, 236, y_bias, 300, "R7", "10kΩ", side="right")
@@ -48,7 +49,9 @@ def circuit():
     s.text(287, y - 34, "听筒触点 A", size=12, fill=GRAY)
     cap_v(s, 420, y, 500, "C7", "1nF", side="right")
     gnd(s, 420, 500)
-    s.text(436, y - 16, "AUD_A → CH1", size=14, fill=GREEN, anchor="start", weight="600")
+    s.text(436, y - 16, "AUD_A", size=14, fill=GREEN, anchor="start", weight="600")
+    s.line(424, 400, 516, 415, stroke=GREEN, width=1.4, dash="5,4")
+    s.text(520, 414, "示波器 CH1", size=12, fill=GREEN, anchor="start")
 
     # 通道 B
     resistor_v(s, 760, y_bias, y, "R5", "10kΩ", side="left")
@@ -58,7 +61,9 @@ def circuit():
     s.text(627, y - 34, "听筒触点 B", size=12, fill=GRAY)
     cap_v(s, 760, y, 500, "C8", "1nF", side="right")
     gnd(s, 760, 500)
-    s.text(792, y - 16, "AUD_B → CH2", size=14, fill=GREEN, anchor="start", weight="600")
+    s.text(792, y - 16, "AUD_B", size=14, fill=GREEN, anchor="start", weight="600")
+    s.line(764, 400, 856, 415, stroke=GREEN, width=1.4, dash="5,4")
+    s.text(860, 414, "示波器 CH2", size=12, fill=GREEN, anchor="start")
 
     # 说明框
     s.rect(60, 566, 1000, 132, fill="#f3f6fb", stroke="#9db4d0", rx=8)
@@ -131,15 +136,22 @@ def breadboard():
 
     # R6：顶轨 → 第 5 列（标签放左边，避开 R4 的标签）
     vcomp(C(5), T + 42, rows[0], "R6 10k", "left")
-    # R7 / C6：第 5 列 → 底轨
-    vcomp(C(5) - 10, rows[4], B - 42, "R7 10k", "left")
-    vcomp(C(5) + 10, rows[4], B - 42, "C6 100nF", "right")
 
-    # A 路
+    # BIAS 节点（第 5 列）：引一根线 → 分两路给 R7 / C6，再各自到 GND
+    ysp = 380
+    s.line(C(5), rows[4], C(5), ysp, stroke="#e67e22", width=2.0)
+    s.line(C(2), ysp, C(5), ysp, stroke="#e67e22", width=2.0)
+    vcomp(C(2), ysp, B - 42, "R7 10k", "left")
+    vcomp(C(3), ysp, B - 42, "C6 100nF", "right")
+    # BIAS 测试点：从节点再引一根线，末端标注 BIAS
+    s.line(C(5), ysp, C(5), 468, stroke="#e67e22", width=2.0)
+    s.circle(C(5), 468, 5, fill="#fff", stroke="#e67e22", width=1.8)
+    s.text(C(5), 494, "BIAS", size=13, fill=RED, weight="700")
+
+    # A / B 路元件
     comp(C(5), C(9), rows[0], "R4 10k")
     comp(C(7), C(9), rows[1], "C4 1µF")
     comp(C(9), C(11), rows[2], "C7 1nF")
-    # B 路
     comp(C(12), C(16), rows[0], "R5 10k")
     comp(C(14), C(16), rows[1], "C5 1µF")
     comp(C(16), C(18), rows[2], "C8 1nF")
@@ -157,17 +169,12 @@ def breadboard():
     s.text(C(11) + 6, 415, "→ GND", size=11, fill="#1a1a1a", anchor="start")
     s.text(C(18) + 6, 415, "→ GND", size=11, fill="#1a1a1a", anchor="start")
 
-    # 节点名（元件下方）
-    for col, name, color in ((5, "BIAS", RED), (9, "AUD_A", GREEN), (16, "AUD_B", GREEN)):
-        s.rect(C(col) - 32, 378, 64, 20, fill="#f8f7f1", stroke="none")
-        s.text(C(col), 392, name, size=13, fill=color, weight="700")
-
-    # 触点 / 探头标注
-    for col, text, color in ((7, "听筒触点 A", "#8e44ad"), (9, "CH1", GREEN),
-                             (14, "听筒触点 B", "#8e44ad"), (16, "CH2", GREEN)):
-        s.line(C(col), 420, C(col), 455, stroke=color, width=1.4)
-        s.arrow(C(col), 455, C(col), 470, stroke=color, width=1.4)
-        s.text(C(col), 488, text, size=12, fill=color)
+    # 听筒触点 / 示波器探头：从 E 行孔位引线到板上
+    for col, text, color in ((7, "听筒触点 A", "#8e44ad"), (9, "CH1\nAUD_A", GREEN),
+                             (14, "听筒触点 B", "#8e44ad"), (16, "CH2\nAUD_B", GREEN)):
+        s.line(C(col), rows[4], C(col), 468, stroke=color, width=1.6)
+        s.arrow(C(col), 468, C(col), 482, stroke=color, width=1.6)
+        s.text(C(col), 505, text, size=12, fill=color)
 
     # 底部说明
     s.rect(L, 624, R - L, 34, fill="#fff8e1", stroke="#e0c97f", rx=5)

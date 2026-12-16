@@ -147,9 +147,9 @@ def cap_h(s: SVG, xl, xr, y, label="", value="", color=INK, above=True):
     s.line(mid - gap / 2, y - 16, mid - gap / 2, y + 16, stroke=color, width=2.6)
     s.line(mid + gap / 2, y - 16, mid + gap / 2, y + 16, stroke=color, width=2.6)
     if label:
-        s.text(mid + 2, y - 24 if above else y + 34, label, size=15, weight="600")
+        s.text(mid + 2, y - 38 if above else y + 42, label, size=15, weight="600")
     if value:
-        s.text(mid + 2, y - 8 if above else y + 50, value, size=13, fill="#444")
+        s.text(mid + 2, y - 20 if above else y + 58, value, size=13, fill="#444")
 
 
 def gnd(s: SVG, x, y, color=INK):
