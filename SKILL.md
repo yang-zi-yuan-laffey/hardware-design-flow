@@ -60,6 +60,8 @@ description: 自制电路板的五阶段流程（需求 → 选型 → 设计 �
 
 ## 作图约定（硬性）
 
+> 画图前先读 `references/作图标准.md`；画完按里面的自检清单过一遍。
+
 - 给用户看的**电路图、面包板接线图一律用 SVG 生成**（`scripts/svgkit.py`，样例：`bench_a_svg.py`、`bench_m1m3_svg.py`、`moduleM1_breadboard_svg.py`），再转 PNG 给用户看
 - **不要用 ASCII 框图 / 代码块画电路**——用户明确说过不直观、不好看
 - 图里要有：位号与元件值、节点名、面包板的列号/行、测量点与判据
@@ -98,6 +100,7 @@ description: 自制电路板的五阶段流程（需求 → 选型 → 设计 �
 | `references/流程-详细版.md` | 每个阶段开始前 |
 | `references/审图清单.md` | 原理图完成、PCB 布局前 |
 | `references/工具注意事项.md` | 用 ngspice / 立创EDA 之前 |
+| `references/作图标准.md` | **每次画图之前** |
 | `references/错题本.md` | 遇到类似问题、或想改 skill 时 |
 | `references/流程封装素材.md` | 想改这份 skill 之前 |
 | `references/流程.md` | 需要向用户解释流程时 |
