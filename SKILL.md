@@ -102,6 +102,7 @@ description: 自制电路板的五阶段流程（需求 → 选型 → 设计 �
 | `references/审图清单.md` | 原理图完成、PCB 布局前 |
 | `references/工具注意事项.md` | 用 ngspice / 立创EDA 之前 |
 | `references/作图标准.md` | **每次画图之前** |
+| `references/测试项规范.md` | **制定测试项/测试计划之前** |
 | `references/错题本.md` | 遇到类似问题、或想改 skill 时 |
 | `references/流程封装素材.md` | 想改这份 skill 之前 |
 | `references/流程.md` | 需要向用户解释流程时 |
