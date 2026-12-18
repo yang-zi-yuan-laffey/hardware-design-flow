@@ -175,11 +175,11 @@ def breadboard():
     s.text(475, 285, "+", size=11, fill=INK, weight="700")
     comp(C(12), C(16), rows[0], "R5 10k")
     comp(C(14), C(16), rows[1], "C5 1µF")
-    s.text(735, 250, "+", size=11, fill=INK, weight="700")
-    s.text(715, 250, "−", size=11, fill=INK, weight="700")
+    s.text(695, 250, "+", size=11, fill=INK, weight="700")
+    s.text(675, 250, "−", size=11, fill=INK, weight="700")
     comp(C(16), C(18), rows[2], "C8 1nF")
-    s.text(815, 285, "−", size=11, fill=INK, weight="700")
-    s.text(795, 285, "+", size=11, fill=INK, weight="700")
+    s.text(775, 285, "−", size=11, fill=INK, weight="700")
+    s.text(755, 285, "+", size=11, fill=INK, weight="700")
 
     # BIAS 跳线：5 → 12（走 D 行，避开元件）
     yj = rows[3]

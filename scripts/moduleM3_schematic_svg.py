@@ -90,8 +90,8 @@ def m3_schematic():
     s.text(585, 300, "Q2", size=14, weight="700")
     s.text(585, 322, "AO3400A", size=11, fill=GRAY)
     s.text(548, 306, "G", size=11, fill=GRAY)
-    s.text(585, 268, "D", size=11, fill=GRAY)
-    s.text(585, 356, "S", size=11, fill=GRAY)
+    s.text(596, 272, "D", size=11, fill=GRAY, anchor="start")
+    s.text(596, 358, "S", size=11, fill=GRAY, anchor="start")
 
     # 漏极 → 风扇 −
     s.line(585, 278, 585, 230)

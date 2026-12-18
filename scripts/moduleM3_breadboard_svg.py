@@ -67,13 +67,14 @@ def m3_breadboard():
     s.text((bx0 + bx1) / 2, 465, "NE555 (DIP-8)", size=15, weight="700")
     names = ["GND", "TRIG", "OUT", "RESET", "CV", "THRES", "DISCH", "VCC"]
     for k, i in enumerate(range(5, 13)):
-        s.text(C(i), by0 - 8, str(k + 1), size=12, weight="700")
+        s.text(C(i) + 8, by0 - 10, str(k + 1), size=12, weight="700", anchor="start")
         s.text(C(i), by0 + 18, names[k], size=9, fill=GRAY)
 
     # ---- 定时网络 ----
     # +5V：pin4（第8列）、pin8（第12列）
-    s.poly([(C(8), rows[4]), (C(8), T + 42)], stroke=RED, width=2.0)
-    s.poly([(C(12), rows[4]), (C(12), T + 42)], stroke=RED, width=2.0)
+    for col in (8, 12):
+        s.poly([(C(col), rows[4]), (C(col), 330)], stroke=RED, width=2.0)
+        s.text(C(col) + 8, 345, "→+5V", size=10, fill=RED, anchor="start", weight="700")
 
     # GND：pin1（第5列）→ 第2列 → 底轨
     s.poly([(C(5), rows[3]), (C(2), rows[3]), (C(2), B - 42)], stroke=INK, width=1.8)
@@ -99,7 +100,7 @@ def m3_breadboard():
     comp(C(7), C(16), rows[3], "R8 100Ω")
 
     # R9 10k：第16列 → GND
-    vcomp(C(16), rows[3], 430, "R9 10k", "right")
+    vcomp(C(16), rows[3], 430, "R9 10k", "left")
     s.poly([(C(16), 430), (C(16), B - 42)], stroke=INK, width=1.8)
 
     # ---- Q2 转接板（第 16–18 列，G-S-D）----
@@ -108,7 +109,7 @@ def m3_breadboard():
     s.text((C(16) + C(18)) / 2, 244, "AO3400A", size=11, fill=GRAY)
     s.text((C(16) + C(18)) / 2, 264, "转接板", size=11, fill=GRAY)
     for col, nm in ((16, "G"), (17, "S"), (18, "D")):
-        s.text(C(col), 284, nm, size=11, fill=GRAY)
+        s.text(C(col) + 8, 282, nm, size=11, fill=GRAY, anchor="start")
 
     # G/S/D 引脚桩：从转接板底部（265）到 D 行（315）
     for col in (16, 17, 18):
@@ -118,15 +119,15 @@ def m3_breadboard():
     s.poly([(C(17), rows[3]), (C(17), B - 42)], stroke=INK, width=1.8)
 
     # D（第18列）→ 风扇 −
-    s.poly([(C(18), rows[3]), (C(21), rows[3]), (C(21), 270)], stroke="#1e5fa8", width=1.8)
+    s.poly([(C(18), rows[3]), (C(21), rows[3]), (C(21), 250)], stroke="#1e5fa8", width=1.8)
 
     # ---- 风扇（第 19–22 列，y 190–270）----
-    s.rect(C(19), 190, C(22) - C(19), 80, fill="#eef7ee", stroke=GREEN, rx=6, width=2)
-    s.text((C(19) + C(22)) / 2, 236, "风扇 5V", size=14, fill=GREEN, weight="600")
-    s.text(C(19) + 12, 212, "+", size=14, fill=GRAY)
-    s.text(C(19) + 12, 258, "−", size=14, fill=GRAY)
+    s.rect(C(19), 180, C(22) - C(19), 70, fill="#eef7ee", stroke=GREEN, rx=6, width=2)
+    s.text((C(19) + C(22)) / 2, 226, "风扇 5V", size=14, fill=GREEN, weight="600")
+    s.text(C(19) + 12, 202, "+", size=14, fill=GRAY)
+    s.text(C(19) + 12, 244, "−", size=14, fill=GRAY)
     # 风扇 + → +5V（顶部）；风扇 − 从 (C21,270) 下行 → 上面接到 Q2 漏极
-    s.poly([(C(20), 190), (C(20), T + 42)], stroke=RED, width=2.0)
+    s.poly([(C(20), 180), (C(20), T + 42)], stroke=RED, width=2.0)
 
     # D1 / C9 跨接风扇：左端第 21 列（风扇 −），右端第 24 列（+5V）
     s.poly([(C(24), T + 42), (C(24), rows[3])], stroke=RED, width=2.0)
