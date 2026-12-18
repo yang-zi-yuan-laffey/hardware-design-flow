@@ -207,7 +207,10 @@ def breadboard():
            "顺序：① 只接 R6/R7/C6，测 BIAS=2.50V → ② 接 A 路 → ③ 接 B 路 → ④ 接手机/探头",
            size=13, anchor="middle")
 
-    return s.save(str(FIGS / "benchA-breadboard.svg"))
+    out = s.save(str(FIGS / "benchA-breadboard.svg"))
+    from pin_dots import add_pin_dots
+    add_pin_dots(out)
+    return out
 
 
 if __name__ == "__main__":

@@ -130,7 +130,10 @@ def m1_breadboard():
            "颜色：红=VBAT，黑=GND，蓝=VIN，绿=V5 ｜ Q1 脚序以丝印为准；F1 没有则跳线短接",
            size=11, fill=GRAY, anchor="middle")
 
-    return s.save(str(FIGS / "moduleM1-breadboard.svg"))
+    out = s.save(str(FIGS / "moduleM1-breadboard.svg"))
+    from pin_dots import add_pin_dots
+    add_pin_dots(out)
+    return out
 
 
 if __name__ == "__main__":

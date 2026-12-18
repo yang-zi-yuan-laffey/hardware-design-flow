@@ -144,7 +144,10 @@ def m3_breadboard():
            "pin3→R8 100Ω→Q2 栅极（R9 10k 下拉）；Q2 源极→GND，漏极→风扇−；风扇+→+5V；D1 阴极→+5V；C9 跨风扇",
            size=12, anchor="middle")
 
-    return s.save(str(FIGS / "moduleM3-breadboard.svg"))
+    out = s.save(str(FIGS / "moduleM3-breadboard.svg"))
+    from pin_dots import add_pin_dots
+    add_pin_dots(out)
+    return out
 
 
 if __name__ == "__main__":
