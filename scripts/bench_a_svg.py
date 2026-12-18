@@ -158,8 +158,8 @@ def breadboard():
     s.line(C(2), ysp, C(5), ysp, stroke="#e67e22", width=2.0)
     vcomp(C(2), ysp, B - 42, "R7 10k", "left")
     vcomp(C(3), ysp, B - 42, "C6 100nF", "right")
-    s.text(193, 455, "+", size=13, fill=INK, weight="700")
-    s.text(193, 487, "−", size=13, fill=INK, weight="700")
+    s.text(186, 449, "+", size=14, fill=INK, weight="700")
+    s.text(186, 503, "−", size=14, fill=INK, weight="700")
     # BIAS 测试点：从节点再引一根线，末端标注 BIAS
     s.line(C(5), ysp, C(5), 468, stroke="#e67e22", width=2.0)
     s.circle(C(5), 468, 5, fill="#fff", stroke="#e67e22", width=1.8)
@@ -168,18 +168,18 @@ def breadboard():
     # A / B 路元件
     comp(C(5), C(9), rows[0], "R4 10k")
     comp(C(7), C(9), rows[1], "C4 1µF")
-    s.text(435, 250, "+", size=13, fill=INK, weight="700")
-    s.text(375, 250, "−", size=13, fill=INK, weight="700")
+    s.text(433, 269, "+", size=14, fill=INK, weight="700")
+    s.text(377, 269, "−", size=14, fill=INK, weight="700")
     comp(C(9), C(11), rows[2], "C7 1nF")
-    s.text(455, 285, "+", size=13, fill=INK, weight="700")
-    s.text(515, 285, "−", size=13, fill=INK, weight="700")
+    s.text(457, 304, "+", size=14, fill=INK, weight="700")
+    s.text(513, 304, "−", size=14, fill=INK, weight="700")
     comp(C(12), C(16), rows[0], "R5 10k")
     comp(C(14), C(16), rows[1], "C5 1µF")
-    s.text(755, 250, "+", size=13, fill=INK, weight="700")
-    s.text(695, 250, "−", size=13, fill=INK, weight="700")
+    s.text(753, 269, "+", size=14, fill=INK, weight="700")
+    s.text(697, 269, "−", size=14, fill=INK, weight="700")
     comp(C(16), C(18), rows[2], "C8 1nF")
-    s.text(775, 285, "+", size=13, fill=INK, weight="700")
-    s.text(835, 285, "−", size=13, fill=INK, weight="700")
+    s.text(777, 304, "+", size=14, fill=INK, weight="700")
+    s.text(833, 304, "−", size=14, fill=INK, weight="700")
 
     # BIAS 跳线：5 → 12（走 D 行，避开元件）
     yj = rows[3]
