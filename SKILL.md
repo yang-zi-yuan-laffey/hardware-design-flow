@@ -6,7 +6,7 @@ description: 自制电路板的五阶段流程（需求 → 选型 → 设计 �
 # 电路板设计流程（v0.1）
 
 > 来自一个真实项目（手机风扇调试板）的踩坑总结。**尚未经过第二个项目验证。**
-> 详细依据：`references/流程-详细版.md`；踩坑记录：`references/错题本.md`。
+> 详细依据：`references/流程/流程-详细版.md`；踩坑记录：`references/防错/错题本.md`。
 
 ## 开局三件事（每次新项目/新对话）
 
@@ -98,14 +98,14 @@ description: 自制电路板的五阶段流程（需求 → 选型 → 设计 �
 
 | 文件 | 何时读 |
 |---|---|
-| `references/流程-详细版.md` | 每个阶段开始前 |
-| `references/审图清单.md` | 原理图完成、PCB 布局前 |
-| `references/工具注意事项.md` | 用 ngspice / 立创EDA 之前 |
+| `references/流程/流程-详细版.md` | 每个阶段开始前 |
+| `references/防错/审图清单.md` | 原理图完成、PCB 布局前 |
+| `references/防错/工具注意事项.md` | 用 ngspice / 立创EDA 之前 |
 | `references/规范/作图规范.md` | **每次画图之前** |
 | `references/规范/测试规范.md` | **制定测试项/测试计划之前** |
-| `references/错题本.md` | 遇到类似问题、或想改 skill 时 |
-| `references/流程封装素材.md` | 想改这份 skill 之前 |
-| `references/流程.md` | 需要向用户解释流程时 |
+| `references/防错/错题本.md` | 遇到类似问题、或想改 skill 时 |
+| `references/流程/流程封装素材.md` | 想改这份 skill 之前 |
+| `references/流程/流程.md` | 需要向用户解释流程时 |
 
 ## 脚本
 
