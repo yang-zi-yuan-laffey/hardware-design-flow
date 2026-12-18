@@ -100,12 +100,19 @@ def m1_breadboard():
 
     # ---- C1：第 4 列（GND）↔ 第 6 列（VIN），放 D 行避开 R1 ----
     comp(C(4), C(6), 315, "C1 10µF")
+    # C1 10µF 极性：+ 接 VIN（第6列），− 接 GND（第4列）
+    s.text(320, 301, "+", size=13, fill=INK, weight="700")
+    s.text(250, 301, "−", size=13, fill=INK, weight="700")
     s.poly([(C(4), 317), (C(4), B - 42)], stroke="#1a1a1a", width=1.8)
 
     # ---- V5 输出电容：第 19 列 ↔ 第 21 列（第 21 列→GND）----
     comp(C(19), C(21), 210, "C2 10µF")
     comp(C(19), C(21), 245, "C3 1µF")
     comp(C(19), C(21), 280, "C10 100nF")
+    # 输出电容极性：+ 接 V5（第19列），− 接 GND（第21列）
+    for yy in (210, 245, 280):
+        s.text(855, yy - 24, "+", size=13, fill=INK, weight="700")
+        s.text(915, yy - 24, "−", size=13, fill=INK, weight="700")
     s.poly([(C(21), 318), (C(21), B - 42)], stroke="#1a1a1a", width=1.8)
 
     # ---- 节点名 ----

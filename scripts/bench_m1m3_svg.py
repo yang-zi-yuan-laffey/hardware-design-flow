@@ -52,6 +52,9 @@ def m1():
     # C1
     s.line(420, y, 420, y + 30)
     cap_v(s, 420, y + 30, y + 80, "C1", "10µF", side="right")
+    # C1 极性（+ 接 VIN，− 接 GND）
+    s.text(398, y + 50, "+", size=13, fill=INK, weight="700")
+    s.text(398, y + 72, "−", size=13, fill=INK, weight="700")
     gnd(s, 420, y + 80)
 
     # 模块
@@ -70,6 +73,7 @@ def m1():
     s.text(730, y + 14, "C2 10µF", size=11, fill=GRAY, anchor="start")
     s.text(730, y + 32, "C3 1µF", size=11, fill=GRAY, anchor="start")
     s.text(730, y + 50, "C10 100nF", size=11, fill=GRAY, anchor="start")
+    s.text(730, y + 68, "极性：+ 接 V5，− 接 GND", size=10, fill=GRAY, anchor="start")
 
     # 说明
     s.rect(60, 356, 980, 104, fill="#f3f6fb", stroke="#9db4d0", rx=8)

@@ -9,6 +9,14 @@ from svgkit import (SVG, INK, WIRE, RED, GREEN, GRAY, resistor_v, resistor_h,
 FIGS = Path(__file__).resolve().parents[1] / "fan-board/work/figs"
 
 
+def _pol(s, x, y1, y2, plus_top=True, side="right"):
+    """在电容旁标 + / −（极性电容的朝向）"""
+    tx = x + 20 if side == "right" else x - 20
+    a, b = ("+", "−") if plus_top else ("−", "+")
+    s.text(tx, (y1 + y2) / 2 - 8, a, size=13, fill=INK, weight="700")
+    s.text(tx, (y1 + y2) / 2 + 14, b, size=13, fill=INK, weight="700")
+
+
 # ======================================================================
 # 图 1：电路图
 # ======================================================================
@@ -38,6 +46,7 @@ def circuit():
 
     # C6 滤波
     cap_v(s, 168, y_bias, 306, "C6", "100nF", side="left")
+    _pol(s, 168, y_bias, 306, plus_top=True)
     gnd(s, 168, 306)
 
     # 通道 A
@@ -45,9 +54,12 @@ def circuit():
     resistor_v(s, 420, y_bias, y, "R4", "10kΩ", side="left")
     node(s, 420, y)
     cap_h(s, 300, 420, y, "C4", "1µF")
+    s.text(374, 418, "+", size=13, fill=INK, weight="700")
+    s.text(346, 418, "−", size=13, fill=INK, weight="700")
     port(s, 300, y, "A", side="left")
     s.text(287, y - 34, "听筒触点 A", size=12, fill=GRAY)
     cap_v(s, 420, y, 500, "C7", "1nF", side="right")
+    _pol(s, 420, y, 500, plus_top=True, side="left")
     gnd(s, 420, 500)
     s.text(436, y - 16, "AUD_A", size=14, fill=GREEN, anchor="start", weight="600")
     s.line(424, 400, 516, 415, stroke=GREEN, width=1.4, dash="5,4")
@@ -57,9 +69,12 @@ def circuit():
     resistor_v(s, 760, y_bias, y, "R5", "10kΩ", side="left")
     node(s, 760, y)
     cap_h(s, 640, 760, y, "C5", "1µF")
+    s.text(714, 418, "+", size=13, fill=INK, weight="700")
+    s.text(686, 418, "−", size=13, fill=INK, weight="700")
     port(s, 640, y, "B", side="left")
     s.text(627, y - 34, "听筒触点 B", size=12, fill=GRAY)
     cap_v(s, 760, y, 500, "C8", "1nF", side="right")
+    _pol(s, 760, y, 500, plus_top=True, side="left")
     gnd(s, 760, 500)
     s.text(792, y - 16, "AUD_B", size=14, fill=GREEN, anchor="start", weight="600")
     s.line(764, 400, 856, 415, stroke=GREEN, width=1.4, dash="5,4")
@@ -143,6 +158,8 @@ def breadboard():
     s.line(C(2), ysp, C(5), ysp, stroke="#e67e22", width=2.0)
     vcomp(C(2), ysp, B - 42, "R7 10k", "left")
     vcomp(C(3), ysp, B - 42, "C6 100nF", "right")
+    s.text(193, 455, "+", size=13, fill=INK, weight="700")
+    s.text(193, 487, "−", size=13, fill=INK, weight="700")
     # BIAS 测试点：从节点再引一根线，末端标注 BIAS
     s.line(C(5), ysp, C(5), 468, stroke="#e67e22", width=2.0)
     s.circle(C(5), 468, 5, fill="#fff", stroke="#e67e22", width=1.8)
@@ -151,10 +168,18 @@ def breadboard():
     # A / B 路元件
     comp(C(5), C(9), rows[0], "R4 10k")
     comp(C(7), C(9), rows[1], "C4 1µF")
+    s.text(435, 250, "+", size=13, fill=INK, weight="700")
+    s.text(375, 250, "−", size=13, fill=INK, weight="700")
     comp(C(9), C(11), rows[2], "C7 1nF")
+    s.text(455, 285, "+", size=13, fill=INK, weight="700")
+    s.text(515, 285, "−", size=13, fill=INK, weight="700")
     comp(C(12), C(16), rows[0], "R5 10k")
     comp(C(14), C(16), rows[1], "C5 1µF")
+    s.text(755, 250, "+", size=13, fill=INK, weight="700")
+    s.text(695, 250, "−", size=13, fill=INK, weight="700")
     comp(C(16), C(18), rows[2], "C8 1nF")
+    s.text(775, 285, "+", size=13, fill=INK, weight="700")
+    s.text(835, 285, "−", size=13, fill=INK, weight="700")
 
     # BIAS 跳线：5 → 12（走 D 行，避开元件）
     yj = rows[3]
