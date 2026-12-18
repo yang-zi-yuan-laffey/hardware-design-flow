@@ -58,9 +58,9 @@ description: 自制电路板的五阶段流程（需求 → 选型 → 设计 �
 4. 在立创 GUI 里跑 ERC，要求 **0 错误**；悬空脚加 No-Connect
 5. 请独立审查（subagent），把问题清单直接给用户
 
-## 作图约定（硬性）
+## 作图 / 测试约定（硬性）
 
-> 画图前先读 `references/作图标准.md`；画完按里面的自检清单过一遍。
+> 画图前读 `references/规范/作图规范.md`；给测试内容前读 `references/规范/测试规范.md`。
 
 - 给用户看的**电路图、面包板接线图一律用 SVG 生成**（`scripts/svgkit.py`，样例：`bench_a_svg.py`、`bench_m1m3_svg.py`、`moduleM1_breadboard_svg.py`），再转 PNG 给用户看
 - **不要用 ASCII 框图 / 代码块画电路**——用户明确说过不直观、不好看
@@ -101,8 +101,8 @@ description: 自制电路板的五阶段流程（需求 → 选型 → 设计 �
 | `references/流程-详细版.md` | 每个阶段开始前 |
 | `references/审图清单.md` | 原理图完成、PCB 布局前 |
 | `references/工具注意事项.md` | 用 ngspice / 立创EDA 之前 |
-| `references/作图标准.md` | **每次画图之前** |
-| `references/测试项规范.md` | **制定测试项/测试计划之前** |
+| `references/规范/作图规范.md` | **每次画图之前** |
+| `references/规范/测试规范.md` | **制定测试项/测试计划之前** |
 | `references/错题本.md` | 遇到类似问题、或想改 skill 时 |
 | `references/流程封装素材.md` | 想改这份 skill 之前 |
 | `references/流程.md` | 需要向用户解释流程时 |
