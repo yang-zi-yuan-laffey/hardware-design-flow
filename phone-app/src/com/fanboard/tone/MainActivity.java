@@ -28,7 +28,7 @@ public class MainActivity extends Activity {
 
     private static final int SR = 48000;
     private static final int[] FREQS = {1000, 2000, 3000, 4000, 5000, 6000};
-    private static final String[] NAMES = {"STOP", "LOW", "HIGH", "TIMER30", "RESET", "HEARTBEAT"};
+    private static final String[] NAMES = {"停止", "低速", "高速", "定时30", "复位", "心跳"};
     private static final double PEAK = 30000.0;
 
     private AudioManager am;
@@ -63,7 +63,7 @@ public class MainActivity extends Activity {
         root.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("听筒输出 · 1k STOP / 2k LOW / 3k HIGH / 4k TIMER30 / 5k RESET / 6k HEARTBEAT");
+        sub.setText("听筒输出 · 1k 停止 / 2k 低速 / 3k 高速 / 4k 定时30 / 5k 复位 / 6k 心跳");
         sub.setTextSize(12);
         sub.setTextColor(Color.parseColor("#667085"));
         sub.setGravity(Gravity.CENTER_HORIZONTAL);

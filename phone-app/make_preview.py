@@ -21,12 +21,12 @@ t(516, 34, "5G  ▮▮▮", 13, "#1A1A1A", "end")
 
 # 标题区（dp(22) 边距 → 33px）
 t(270, 108, "风扇音频命令", 30, "#1A1A1A", weight="700")
-t(270, 146, "听筒输出 · 1k STOP / 2k LOW / 3k HIGH", 12, "#667085")
-t(270, 164, "4k TIMER30 / 5k RESET / 6k HEARTBEAT", 12, "#667085")
+t(270, 146, "听筒输出 · 1k 停止 / 2k 低速 / 3k 高速", 12, "#667085")
+t(270, 164, "4k 定时30 / 5k 复位 / 6k 心跳", 12, "#667085")
 t(270, 214, "未播放", 18, "#667085")
 
 # 6 个按钮：3 行 × 2 列
-names = ["1 kHz · STOP", "2 kHz · LOW", "3 kHz · HIGH", "4 kHz · TIMER30", "5 kHz · RESET", "6 kHz · HEARTBEAT"]
+names = ["1 kHz · 停止", "2 kHz · 低速", "3 kHz · 高速", "4 kHz · 定时30", "5 kHz · 复位", "6 kHz · 心跳"]
 x0, bw, gap, bh = 33, 225, 24, 96
 y0, vgap = 240, 12
 for row in range(3):

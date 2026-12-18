@@ -4,12 +4,12 @@
 
 | 频率 | 名称 | 说明 |
 |---|---|---|
-| 1 kHz | STOP | 停 |
-| 2 kHz | LOW | 低速 |
-| 3 kHz | HIGH | 高速 |
-| 4 kHz | TIMER30 | 定时 30 min |
-| 5 kHz | RESET | 复位 |
-| 6 kHz | HEARTBEAT | 心跳 |
+| 1 kHz | 停止 | 停 |
+| 2 kHz | 低速 | 低速 |
+| 3 kHz | 高速 | 高速 |
+| 4 kHz | 定时30 | 定时 30 min |
+| 5 kHz | 复位 | 复位 |
+| 6 kHz | 心跳 | 心跳 |
 
 ## 实现
 
