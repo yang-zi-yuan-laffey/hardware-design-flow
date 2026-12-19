@@ -104,6 +104,7 @@ description: 自制电路板的五阶段流程（需求 → 选型 → 设计 �
 | `references/规范/作图规范.md` | **每次画图之前** |
 | `references/规范/测试规范.md` | **制定测试项/测试计划之前** |
 | `references/规范/布局规范.md` | **PCB 布局排元件之前**（按主要元件分组的排布规则）|
+| `references/规范/布线规范.md` | **PCB 布线之前**（线宽、层与地、布线顺序、关键网络要求）|
 | `references/防错/错题本.md` | 遇到类似问题、或想改 skill 时 |
 | `references/流程/流程封装素材.md` | 想改这份 skill 之前 |
 | `references/流程/流程.md` | 需要向用户解释流程时 |
