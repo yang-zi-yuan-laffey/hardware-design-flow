@@ -1,0 +1,6 @@
+{"pads":[
+ {"number":"2","layer":1,"x":-94.4882,"y":0,"rotation":0,"shape":["ELLIPSE",39.37,39.37]},
+ {"number":"3","layer":1,"x":-31.4961,"y":0,"rotation":0,"shape":["ELLIPSE",39.37,39.37]},
+ {"number":"4","layer":1,"x":31.4961,"y":0,"rotation":0,"shape":["ELLIPSE",39.37,39.37]},
+ {"number":"5","layer":1,"x":94.4882,"y":0,"rotation":0,"shape":["ELLIPSE",39.37,39.37]}
+],"lines":[]}
