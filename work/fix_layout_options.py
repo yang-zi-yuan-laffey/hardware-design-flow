@@ -1,0 +1,11 @@
+﻿import pathlib
+p = pathlib.Path(r"D:\大肥鱼工作区\circuit\scripts\layout_options_svg.py")
+s = p.read_text(encoding="utf-8")
+s = s.replace('"C4/C5 · R4/R5 · C7/C8 · R6/R7/C6"', '"9 件 · 3×3 竖排"')
+s = s.replace('"U2 L1 D2 C1–C3 C10 R2 R3 F1 Q1 R1"', '"12 件 · 大件 + 小件成排"')
+s = s.replace('"Q2 · D1 · C9 · R8 · R9"', '"5 件 · 成排"')
+s = s.replace('"主控 CH32V003"', '"CH32V003"')
+s = s.replace('"MCU 居中，到各块最近"', '"CH32V003"')
+s = s.replace('"主控（信号左）"', '"CH32V003"')
+s = s.replace('U1 + C11 · R10', 'U1 · C11 · R10')
+p.write_text(s, encoding="utf-8")

@@ -1,0 +1,96 @@
+{
+  "name": "fan_board",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-12 16:51:19",
+  "updated_at": "2026-12-12 16:51:19",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "手机风扇调试板",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "fce6deaea0520550",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "456c97dba712742e": {
+        "uuid": "456c97dba712742e",
+        "title": "Board3",
+        "zIndex": 2
+      }
+    },
+    "schematics": {
+      "0bce9edb1bcb39b6": {
+        "uuid": "0bce9edb1bcb39b6",
+        "name": "Schematic3",
+        "board": "456c97dba712742e",
+        "source": "",
+        "version": "1797685762916",
+        "updateTime": 1797685762916
+      }
+    },
+    "sheets": {
+      "9379152fa138dfa1": {
+        "uuid": "9379152fa138dfa1",
+        "title": "P1",
+        "schematic_uuid": "0bce9edb1bcb39b6",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797685762916",
+        "updateTime": 1797685762916
+      }
+    },
+    "pcbs": {
+      "b8e1f367b0db3d2d": {
+        "uuid": "b8e1f367b0db3d2d",
+        "title": "PCB1",
+        "board": "456c97dba712742e",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797687148069",
+        "updateTime": 1797687148069
+      }
+    },
+    "panels": {
+      "09db3b667126c5ee": {
+        "uuid": "09db3b667126c5ee",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "fce6deaea0520550",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}
