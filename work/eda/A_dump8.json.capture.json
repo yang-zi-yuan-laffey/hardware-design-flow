@@ -1,0 +1,177 @@
+{
+  "availability": {
+    "components": "available",
+    "copper": "not-requested",
+    "footprintNonPadPrimitives": "unsupported",
+    "layers": "available",
+    "outline": "available",
+    "routedLines": "available",
+    "rules": "available",
+    "silk": "available"
+  },
+  "bytes": 170350,
+  "capture": {
+    "windowId": "91226f0c-7d49-4a52-88a2-60f373626864",
+    "projectUuid": "d119924b3da4d2087da97d068b57b471ef116d99c80c9caaef4631f4dfb0f7e8",
+    "projectName": "fan_board",
+    "documentUuid": "6b920a8af136947d",
+    "documentType": "pcb",
+    "tabId": "6b920a8af136947d@d119924b3da4d2087da97d068b57b471ef116d99c80c9caaef4631f4dfb0f7e8",
+    "startedAt": "2026-12-19T15:42:27.4399384Z",
+    "completedAt": "2026-12-19T15:42:27.894374Z",
+    "consistency": "sequential-response-boundaries",
+    "identityVerified": true,
+    "requests": [
+      {
+        "action": "pcb.components.list",
+        "requestId": "req_1384",
+        "windowId": "91226f0c-7d49-4a52-88a2-60f373626864",
+        "startedAt": "2026-12-19T15:42:27.4399384Z",
+        "completedAt": "2026-12-19T15:42:27.5330925Z",
+        "responseCreatedAt": "2026-12-19T15:42:27.5247893Z",
+        "resultSha256": "a057878e4ed87b94bd53f91a84490d5215b169ee3a777eeb8940a42d6cacb9a8",
+        "context": {
+          "projectUuid": "d119924b3da4d2087da97d068b57b471ef116d99c80c9caaef4631f4dfb0f7e8",
+          "projectName": "fan_board",
+          "documentUuid": "6b920a8af136947d",
+          "documentType": "pcb",
+          "tabId": "6b920a8af136947d@d119924b3da4d2087da97d068b57b471ef116d99c80c9caaef4631f4dfb0f7e8"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 1108,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.outline.get",
+        "requestId": "req_1385",
+        "windowId": "91226f0c-7d49-4a52-88a2-60f373626864",
+        "startedAt": "2026-12-19T15:42:27.5342259Z",
+        "completedAt": "2026-12-19T15:42:27.5573248Z",
+        "responseCreatedAt": "2026-12-19T15:42:27.5567025Z",
+        "resultSha256": "71c7717835eedf96db5f22b6eba35a8e83e493316bc6c8700b592ed8055493ad",
+        "context": {
+          "projectUuid": "d119924b3da4d2087da97d068b57b471ef116d99c80c9caaef4631f4dfb0f7e8",
+          "projectName": "fan_board",
+          "documentUuid": "6b920a8af136947d",
+          "documentType": "pcb",
+          "tabId": "6b920a8af136947d@d119924b3da4d2087da97d068b57b471ef116d99c80c9caaef4631f4dfb0f7e8"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 1109,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.line.list",
+        "requestId": "req_1386",
+        "windowId": "91226f0c-7d49-4a52-88a2-60f373626864",
+        "startedAt": "2026-12-19T15:42:27.5573248Z",
+        "completedAt": "2026-12-19T15:42:27.580832Z",
+        "responseCreatedAt": "2026-12-19T15:42:27.5794759Z",
+        "resultSha256": "9e0f51ac4b0e3ed920e12322abf683483aaee1591a0ea7d7d337ca5fc45e6b15",
+        "context": {
+          "projectUuid": "d119924b3da4d2087da97d068b57b471ef116d99c80c9caaef4631f4dfb0f7e8",
+          "projectName": "fan_board",
+          "documentUuid": "6b920a8af136947d",
+          "documentType": "pcb",
+          "tabId": "6b920a8af136947d@d119924b3da4d2087da97d068b57b471ef116d99c80c9caaef4631f4dfb0f7e8"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 1110,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.silk.list",
+        "requestId": "req_1387",
+        "windowId": "91226f0c-7d49-4a52-88a2-60f373626864",
+        "startedAt": "2026-12-19T15:42:27.580832Z",
+        "completedAt": "2026-12-19T15:42:27.6737947Z",
+        "responseCreatedAt": "2026-12-19T15:42:27.6671148Z",
+        "resultSha256": "a201e2e63472e2efb9b3a47b14c473a98fab5c54622540dd81aef6b9d9a4b18c",
+        "context": {
+          "projectUuid": "d119924b3da4d2087da97d068b57b471ef116d99c80c9caaef4631f4dfb0f7e8",
+          "projectName": "fan_board",
+          "documentUuid": "6b920a8af136947d",
+          "documentType": "pcb",
+          "tabId": "6b920a8af136947d@d119924b3da4d2087da97d068b57b471ef116d99c80c9caaef4631f4dfb0f7e8"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 1111,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.drc.rules",
+        "requestId": "req_1388",
+        "windowId": "91226f0c-7d49-4a52-88a2-60f373626864",
+        "startedAt": "2026-12-19T15:42:27.6744002Z",
+        "completedAt": "2026-12-19T15:42:27.7059531Z",
+        "responseCreatedAt": "2026-12-19T15:42:27.6989091Z",
+        "resultSha256": "dbc085c8494d4e445af9d260128a36f285aa8cd789150774ccb5d6eb7946c02f",
+        "context": {
+          "projectUuid": "d119924b3da4d2087da97d068b57b471ef116d99c80c9caaef4631f4dfb0f7e8",
+          "projectName": "fan_board",
+          "documentUuid": "6b920a8af136947d",
+          "documentType": "pcb",
+          "tabId": "6b920a8af136947d@d119924b3da4d2087da97d068b57b471ef116d99c80c9caaef4631f4dfb0f7e8"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 1112,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      },
+      {
+        "action": "pcb.layers.list",
+        "requestId": "req_1389",
+        "windowId": "91226f0c-7d49-4a52-88a2-60f373626864",
+        "startedAt": "2026-12-19T15:42:27.7059531Z",
+        "completedAt": "2026-12-19T15:42:27.894374Z",
+        "responseCreatedAt": "2026-12-19T15:42:27.8882225Z",
+        "resultSha256": "53dbe45804076bb1dbb3b8ecf64bb79032874888cfd39a2bb8b88274d4565c36",
+        "context": {
+          "projectUuid": "d119924b3da4d2087da97d068b57b471ef116d99c80c9caaef4631f4dfb0f7e8",
+          "projectName": "fan_board",
+          "documentUuid": "6b920a8af136947d",
+          "documentType": "pcb",
+          "tabId": "6b920a8af136947d@d119924b3da4d2087da97d068b57b471ef116d99c80c9caaef4631f4dfb0f7e8"
+        },
+        "sequence": {
+          "Known": true,
+          "Seq": 1113,
+          "SeqAbandoned": 0,
+          "Unordered": false,
+          "AbandonedIDs": null
+        },
+        "status": "available"
+      }
+    ]
+  },
+  "capturedAt": "2026-12-19T15:42:27.4399384Z",
+  "kind": "pcb-dump-file",
+  "partial": null,
+  "sha256": "6fc9905abd53d7e351911ec7cf70c3ec72ecc75b11caac82e17e9469340dc434",
+  "snapshot": "A_dump8.json",
+  "version": 1
+}
