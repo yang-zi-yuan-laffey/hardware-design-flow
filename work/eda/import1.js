@@ -1,0 +1,10 @@
+﻿const [pcb] = await eda.dmt_Pcb.getAllPcbsInfo();
+const tabId = await eda.dmt_EditorControl.openDocument(pcb.uuid);
+if (!tabId) throw new Error('no tabId');
+await eda.dmt_EditorControl.waitForDocumentReady(tabId);
+await eda.dmt_EditorControl.activateDocument(tabId);
+const ok = await eda.pcb_Document.importChanges(undefined, true);
+const ids = await eda.pcb_PrimitiveComponent.getAllPrimitiveId();
+const comps = await eda.pcb_PrimitiveComponent.get(ids);
+const out = comps.map(c => ({d: c.getState_Designator ? c.getState_Designator() : null, x: c.getState_X ? c.getState_X() : null, y: c.getState_Y ? c.getState_Y() : null, l: c.getState_Layer ? c.getState_Layer() : null}));
+return { ok, n: ids.length, sample: out.slice(0,5) };
