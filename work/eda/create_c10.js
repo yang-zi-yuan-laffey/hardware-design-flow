@@ -1,0 +1,14 @@
+﻿const ids = await eda.pcb_PrimitiveComponent.getAllPrimitiveId();
+let comps = await eda.pcb_PrimitiveComponent.get(ids);
+const c11 = comps.find(c => c.designator === 'C11');
+const devs = await eda.lib_Device.searchByProperties({ supplierId: 'C513772' }, undefined, undefined, undefined, 1, 1);
+const dev = devs[0];
+const sysLib = await eda.lib_LibrariesList.getSystemLibraryUuid();
+const comp = await eda.pcb_PrimitiveComponent.create({ libraryUuid: sysLib, uuid: dev.uuid }, 1, c11.x + 300, c11.y);
+const pid = comp.primitiveId || (comp.getState_PrimitiveId ? comp.getState_PrimitiveId() : null);
+const mod = await eda.pcb_PrimitiveComponent.modify(pid, { designator: 'C10' });
+const ok = await eda.pcb_Document.importChanges(undefined, true);
+await new Promise(r => setTimeout(r, 1000));
+comps = await eda.pcb_PrimitiveComponent.get(await eda.pcb_PrimitiveComponent.getAllPrimitiveId());
+const c10 = comps.find(c => c.designator === 'C10');
+return {pid, mod: !!mod, ok, n: comps.length, c10: c10 ? {x:c10.x, y:c10.y, fp: c10.otherProperty && c10.otherProperty['Footprint'], pads: c10.pads} : null};

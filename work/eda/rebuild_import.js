@@ -1,0 +1,10 @@
+﻿const pcbUuid = 'b8e1f367b0db3d2d';
+const tabId = await eda.dmt_EditorControl.openDocument(pcbUuid);
+await eda.dmt_EditorControl.waitForDocumentReady(tabId);
+await eda.dmt_EditorControl.activateDocument(tabId);
+const ok = await eda.pcb_Document.importChanges(undefined, true);
+await new Promise(r => setTimeout(r, 1200));
+const ids = await eda.pcb_PrimitiveComponent.getAllPrimitiveId();
+const comps = await eda.pcb_PrimitiveComponent.get(ids);
+const rows = comps.map(c => ({d:c.designator, fp: c.otherProperty && c.otherProperty['Footprint'], sf: c.otherProperty && c.otherProperty['Supplier Footprint'], v: c.otherProperty && c.otherProperty['Value'], fpUuid: c.footprint && c.footprint.uuid})).sort((a,b)=>a.d<b.d?-1:1);
+return {ok, n: comps.length, rows};
