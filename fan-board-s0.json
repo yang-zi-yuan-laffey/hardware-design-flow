@@ -1,0 +1,12 @@
+{
+  "modules": [
+    {"name": "POWER_IN", "kind": "PROTECTION", "parts": ["F1","Q1","R1"], "zone": "left-top"},
+    {"name": "BOOST", "kind": "POWER", "parts": ["U2","L1","D2","C1","C2","C3","C10","R2","R3"], "zone": "right-top"},
+    {"name": "MCU", "kind": "MCU", "parts": ["U1","C11","R10"], "zone": "center"},
+    {"name": "AUDIO", "kind": "ANALOG", "parts": ["C4","C5","C6","C7","C8","R4","R5","R6","R7"], "zone": "left"},
+    {"name": "FAN", "kind": "IO", "parts": ["Q2","D1","C9","R8","R9"], "zone": "right"}
+  ],
+  "flow": ["PROTECTION", "POWER", "MCU", "ANALOG", "IO"],
+  "flowAxis": "auto",
+  "assembly": {"profile": "hand-solder", "side": "top"}
+}
