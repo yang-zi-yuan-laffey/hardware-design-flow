@@ -1,0 +1,10 @@
+﻿const schs = await eda.dmt_Schematic.getAllSchematicsInfo();
+const sch = schs.find(s => s.name === 'Schematic3'); const page = sch.page[0];
+const projectId = (await eda.dmt_Project.getCurrentProjectInfo()).uuid;
+const id = { projectId, schematicName: sch.name, pageName: page.name };
+const g = await eda.sch_SourcePrimitiveComponent.get({ ...id, designator: 'C9' });
+const s9 = g.ok ? {name: g.value.name || (g.value.properties && g.value.properties['Manufacturer Part']), fp: g.value.properties && g.value.properties['Footprint'], sfp: g.value.properties && g.value.properties['Supplier Footprint'], sid: g.value.properties && g.value.properties['Supplier Part'], val: g.value.properties && g.value.properties['Value']} : g;
+const ids = await eda.pcb_PrimitiveComponent.getAllPrimitiveId();
+const comps = await eda.pcb_PrimitiveComponent.get(ids);
+const pc = comps.filter(c => ['C9','C6','C1'].includes(c.designator)).map(c => ({d:c.designator, sid: c.supplierId, name: c.name || (c.otherProperty && c.otherProperty['Manufacturer Part']), op: c.otherProperty && {Footprint: c.otherProperty['Footprint'], SF: c.otherProperty['Supplier Footprint'], Value: c.otherProperty['Value'], SP: c.otherProperty['Supplier Part']}}));
+return {s9, pc};

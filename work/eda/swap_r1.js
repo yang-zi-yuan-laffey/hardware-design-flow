@@ -1,0 +1,10 @@
+﻿const schs = await eda.dmt_Schematic.getAllSchematicsInfo();
+const sch = schs.find(s => s.name === 'Schematic3'); const page = sch.page[0];
+const projectId = (await eda.dmt_Project.getCurrentProjectInfo()).uuid;
+const id = { projectId, schematicName: sch.name, pageName: page.name };
+const g = await eda.sch_SourcePrimitiveComponent.get({ ...id, designator: 'R1' });
+const pid = g.value.primitiveId;
+const del = await eda.sch_SourcePrimitiveComponent.remove({ ...id, primitiveId: pid });
+const add = await eda.sch_SourcePrimitiveComponent.add({ ...id, libraryUuid: '0819f05c4eef4c71ace90d822a990e87', name: 'AA0402FR-07100KL', x: 390, y: 1050, designator: 'R1', rotation: 0 });
+const g2 = await eda.sch_SourcePrimitiveComponent.get({ ...id, designator: 'R1' });
+return { del: !!del.ok, delErr: del.ok ? null : JSON.stringify(del.error).slice(0,200), addOk: add.ok, addErr: add.ok ? null : JSON.stringify(add.error).slice(0,300), newPins: g2.ok ? g2.value.pins : g2 };
